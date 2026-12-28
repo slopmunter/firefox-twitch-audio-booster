@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twitch Audio Booster</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup" id="popup">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            class="brand-icon"
+            src="icons/icon-48.png"
+            width="36"
+            height="36"
+            alt=""
+          >
+          <div class="brand-text">
+            <h1>Audio Booster</h1>
+            <p>for Twitch</p>
+          </div>
+        </div>
+
+        <label class="toggle" title="Turn the boost on or off">
+          <input
+            type="checkbox"
+            id="enabled"
+            aria-label="Enable audio boost"
+          >
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </header>
+
+      <div
+        class="status"
+        id="status"
+        data-state="checking"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text" id="statusText">Checking this tab…</span>
+      </div>
+
+      <section class="boost-card" aria-labelledby="boostHeading">
+        <div class="card-top">
+          <h2 class="eyebrow" id="boostHeading">Volume boost</h2>
+          <span class="multiplier" id="boostMultiplier" aria-hidden="true">2× volume</span>
+        </div>
+
+        <div class="boost-readout" aria-hidden="true">
+          <span class="boost-value" id="boostValue">200</span>
+          <span class="boost-percent">%</span>
+        </div>
+
+        <input
+          class="slider"
+          id="boost"
+          type="range"
+          min="100"
+          max="600"
+          step="10"
+          value="200"
+          aria-labelledby="boostHeading"
+        >
+
+        <div class="range-scale" aria-hidden="true">
+          <span>100% · Original</span>
+          <span>600% · Max</span>
+        </div>
+
+        <div class="presets" role="group" aria-label="Boost presets">
+          <button type="button" class="preset" data-boost="100" title="Original volume">1×</button>
+          <button type="button" class="preset" data-boost="150" title="150% volume">1.5×</button>
+          <button type="button" class="preset" data-boost="200" title="200% volume">2×</button>
+          <button type="button" class="preset" data-boost="300" title="300% volume">3×</button>
+          <button type="button" class="preset" data-boost="450" title="450% volume">4.5×</button>
+          <button type="button" class="preset" data-boost="600" title="600% volume">6×</button>
+        </div>
+      </section>
+
+      <section class="option-card">
+        <label class="option-copy" for="limiter">
+          <span class="option-title" id="limiterLabel">Clip protection</span>
+          <span class="option-desc" id="limiterDesc">
+            Keeps high boost loud without harsh distortion
+          </span>
+        </label>
+        <label class="toggle toggle--small" title="Toggle clip protection">
+          <input
+            type="checkbox"
+            id="limiter"
+            aria-labelledby="limiterLabel"
+            aria-describedby="limiterDesc"
+          >
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-note">Streams · Clips · Embeds</span>
+        <button type="button" class="reset-btn" id="reset">Reset to defaults</button>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
